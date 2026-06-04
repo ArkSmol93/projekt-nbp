@@ -1,0 +1,57 @@
+<div style="padding: 20px; font-family: Arial, sans-serif;">
+  <h2>📊 Przeglądarka Kursów Walut NBP</h2>
+  
+  <div style="margin-bottom: 20px;">
+    <label>Wybierz datę: </label>
+    <input type="date" [(ngModel)]="selectedDate">
+    <button (click)="fetchData()">Pobierz z NBP i bazy</button>
+  </div>
+
+  <p><strong>Status:</strong> {{ message }}</p>
+
+  <hr>
+
+  <h3>🔍 Filtrowanie danych</h3>
+  <div style="margin-bottom: 20px; display: flex; gap: 15px;">
+    <div>
+      <label>Rok: </label>
+      <input type="text" placeholder="np. 2026" [(ngModel)]="filterYear" (input)="applyFilters()">
+    </div>
+    <div>
+      <label>Kwartał (1-4): </label>
+      <input type="text" placeholder="np. 2" [(ngModel)]="filterQuarter" (input)="applyFilters()">
+    </div>
+    <div>
+      <label>Miesiąc (01-12): </label>
+      <input type="text" placeholder="np. 06" [(ngModel)]="filterMonth" (input)="applyFilters()">
+    </div>
+  </div>
+
+  <table border="1" cellpadding="8" style="border-collapse: collapse; width: 100%;">
+    <thead>
+      <tr style="background-color: #f2f2f2;">
+        <th>Waluta</th>
+        <th>Kod</th>
+        <th>Kurs (MID)</th>
+        <th>Data (Dzień)</th>
+        <th>Kwartał</th>
+        <th>Miesiąc</th>
+        <th>Rok</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let rate of filteredRates">
+        <td>{{ rate.currency_name }}</td>
+        <td><strong>{{ rate.code }}</strong></td>
+        <td>{{ rate.rate }} zł</td>
+        <td>{{ rate.date }}</td>
+        <td>Q{{ rate.quarter }}</td>
+        <td>{{ rate.month }}</td>
+        <td>{{ rate.year }}</td>
+      </tr>
+      <tr *ngIf="filteredRates.length === 0">
+        <td colspan="7" style="text-align: center;">Brak danych do wyświetlenia. Wybierz datę i pobierz dane.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
